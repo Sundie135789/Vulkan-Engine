@@ -1,0 +1,3 @@
+leak:glfwInit
+leak:libdbus-1.so
+leak:<unknown module>
