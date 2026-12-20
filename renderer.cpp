@@ -3,6 +3,7 @@
 #include "headers/pushconstants.hpp"
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
+#define MODEL_SCALE_CONSTANT 0.5f
 void Renderer::BeginRendering(VkCommandBuffer commandBuffer, VkExtent2D swapchainExtent, VkImageView imageView, VkImageView depthImageView){
   if(commandBuffer != VK_NULL_HANDLE){
     VkRenderingAttachmentInfo colorAttachment = {
@@ -43,10 +44,9 @@ void Renderer::BeginRendering(VkCommandBuffer commandBuffer, VkExtent2D swapchai
   }
 }
 void Renderer::DrawMesh(VkCommandBuffer commandBuffer, VkPipeline pipeline, VkPipelineLayout pipelineLayout,
-    VkPipelineBindPoint bindPoint, VkBuffer vertexBuffer,VkBuffer indexBuffer, VkExtent2D swapchainExtent, int vertexCount, float rotationAngle){
+    VkPipelineBindPoint bindPoint, VkBuffer vertexBuffer,VkBuffer indexBuffer, VkExtent2D swapchainExtent, int vertexCount){
 
-  glm::mat4 model = glm::scale(glm::mat4(1.0f), glm::vec3(2.2f, 2.2f, 2.2f));
-   model = glm::rotate(model, rotationAngle, glm::vec3(0.0f, 1.0f, 0.0f));
+  glm::mat4 model = glm::scale(glm::mat4(1.0f), glm::vec3(MODEL_SCALE_CONSTANT));
   glm::mat4 view = glm::lookAt(glm::vec3(0.0f, 0.85f, 3.2f), glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(0.0f, 1.0f, 0.0f));
   glm::mat4 projection = glm::perspective(glm::radians(45.0f), (float)swapchainExtent.width/(float)swapchainExtent.height, 0.1f, 100.0f);
   glm::mat4 mvp = projection * view * model;

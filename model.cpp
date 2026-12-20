@@ -17,7 +17,7 @@ void Model::LoadModel(const std::string& filepath, std::vector<float>& vertices,
       aiProcess_GenSmoothNormals
       );
   if(!scene || (scene->mFlags & AI_SCENE_FLAGS_INCOMPLETE) || !scene->mRootNode){
-    std::cout << "Could not load model: " << filepath << "\n";
+    std::cerr << "Assimp error: " << importer.GetErrorString() << std::endl;
     return;
   }
   unsigned int baseVertexOffset = 0;

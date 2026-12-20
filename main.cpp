@@ -14,9 +14,11 @@
 #include "headers/pipelinebarrier.hpp"
 #include "headers/renderer.hpp"
 #include "headers/model.hpp"
-// before name change
+#include "headers/camera.hpp"
+// implement camera.cpp, aspect (get and set for swapchain recreate), fov, both planes, view and proj matrices, position forward.
 int main(){
-  Window window(1600, 900, "Vulkan Learning");
+  Window window(1600, 900, "Vulkan Renderer");
+  Camera camera
   Instance instance("Learning-x64",true);
   Device device(instance.GetHandle());
   Surface surface(instance.GetHandle(), window.GetHandle());
@@ -29,16 +31,15 @@ int main(){
   std::vector<Semaphore> renderFinishedSemaphores = Semaphore::CreateSemaphores(device.GetHandle(), swapchain.GetImageCount());
   std::vector<float> vertices;
   std::vector<unsigned int> indices;
-  Model::LoadModel("assets/bolt_action_rifle_7_62_4k.gltf", vertices, indices);
+  Model::LoadModel("assets/American_Muscle.glb", vertices, indices);
+
   Buffer vertexBuffer(device.GetAllocator(), vertices, vertices.size() * sizeof(float), VK_BUFFER_USAGE_VERTEX_BUFFER_BIT);
   Buffer indexBuffer(device.GetAllocator(), indices, indices.size() * sizeof(unsigned int) ,VK_BUFFER_USAGE_INDEX_BUFFER_BIT);
   window.ShowWindow();
-  float rotationAngle = 0.0f; // nga realy think he rotatin 😭😭😭
   double lastTime = window.GetTime(), deltaTime;
   while(!window.ShouldClose()){
     window.PollEvents();
     deltaTime = window.CalculateDeltaTime(lastTime);
-    rotationAngle += 3.0 * deltaTime;
     inFlightFence.Wait(device.GetHandle());
     uint32_t imageIndex = swapchain.AcquireNextImage(device.GetHandle(), imageAvailableSemaphore.GetHandle());
     if(imageIndex == UINT32_MAX){
@@ -66,8 +67,8 @@ int main(){
         vertexBuffer.GetHandle(), 
         indexBuffer.GetHandle(),
         swapchain.GetExtent(), 
-        indices.size(),
-        rotationAngle);
+        indices.size()
+        );
 
     Renderer::EndRendering(commandBuffer.GetHandle());
     PipelineBarrier::TransitionImageLayout(commandBuffer.GetHandle(),
