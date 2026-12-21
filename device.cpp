@@ -21,6 +21,8 @@ Device::Device(VkInstance instance){
     .pNext = NULL,
     .dynamicRendering = VK_TRUE
   };
+  VkPhysicalDeviceFeatures deviceFeatures;
+  deviceFeatures.samplerAnisotropy = VK_TRUE;
 
   VkDeviceCreateInfo deviceCreateInfo{
     .sType = VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO,
@@ -29,7 +31,7 @@ Device::Device(VkInstance instance){
     .pQueueCreateInfos = &queueCreateInfo,
     .enabledExtensionCount = 1,
     .ppEnabledExtensionNames = deviceExtensions,
-    .pEnabledFeatures = NULL
+    .pEnabledFeatures = &deviceFeatures
   };
   if(vkCreateDevice(this->physicalDevice, &deviceCreateInfo, nullptr, &this->device)  == VK_SUCCESS)
     std::cout << "Created Device\n";

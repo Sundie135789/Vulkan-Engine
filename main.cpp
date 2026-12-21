@@ -15,6 +15,7 @@
 #include "headers/renderer.hpp"
 #include "headers/model.hpp"
 #include "headers/camera.hpp"
+// implement texture
 int main(){
   Window window(1600, 900, "Vulkan Renderer");
   Instance instance("Learning-x64",true);
