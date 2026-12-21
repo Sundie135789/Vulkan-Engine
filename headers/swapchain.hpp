@@ -2,6 +2,7 @@
 #include <vulkan/vulkan.h>
 #include <vector>
 #include "../vk_mem_alloc.h"
+#include "camera.hpp"
 class Swapchain{
   public:
     Swapchain(VkDevice device, VkPhysicalDevice physicalDevice, VkSurfaceKHR surface,VkExtent2D framebufferExtent,VmaAllocator vmaAllocator);
@@ -12,7 +13,7 @@ class Swapchain{
     VkExtent2D GetExtent();
     VkImage GetDepthImage();
     VkImageView GetDepthImageView();
-    void RecreateSwapchain(VkDevice device, VkPhysicalDevice physicalDevice, VkSurfaceKHR surface, VmaAllocator vmaAllocator);
+    void RecreateSwapchain(VkDevice device, VkPhysicalDevice physicalDevice, VkSurfaceKHR surface, VmaAllocator vmaAllocator, Camera &mainCamera);
     uint32_t GetImageCount();
     uint32_t AcquireNextImage(VkDevice device, VkSemaphore imageAvailableSemaphore);
     void Destroy(VkDevice device, VmaAllocator vmaAllocator);

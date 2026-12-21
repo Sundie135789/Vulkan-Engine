@@ -18,7 +18,6 @@
 // implement camera.cpp, aspect (get and set for swapchain recreate), fov, both planes, view and proj matrices, position forward.
 int main(){
   Window window(1600, 900, "Vulkan Renderer");
-  Camera camera
   Instance instance("Learning-x64",true);
   Device device(instance.GetHandle());
   Surface surface(instance.GetHandle(), window.GetHandle());
@@ -35,6 +34,7 @@ int main(){
 
   Buffer vertexBuffer(device.GetAllocator(), vertices, vertices.size() * sizeof(float), VK_BUFFER_USAGE_VERTEX_BUFFER_BIT);
   Buffer indexBuffer(device.GetAllocator(), indices, indices.size() * sizeof(unsigned int) ,VK_BUFFER_USAGE_INDEX_BUFFER_BIT);
+  Camera mainCamera({0.0f, 0.85f, 3.2f}, {0.0f, -0.85f, -3.2f}, swapchain.GetExtent());
   window.ShowWindow();
   double lastTime = window.GetTime(), deltaTime;
   while(!window.ShouldClose()){
@@ -44,7 +44,7 @@ int main(){
     uint32_t imageIndex = swapchain.AcquireNextImage(device.GetHandle(), imageAvailableSemaphore.GetHandle());
     if(imageIndex == UINT32_MAX){
       device.WaitIdle();
-      swapchain.RecreateSwapchain(device.GetHandle(), device.GetPhysicalDevice(), surface.GetHandle(), device.GetAllocator());
+      swapchain.RecreateSwapchain(device.GetHandle(), device.GetPhysicalDevice(), surface.GetHandle(), device.GetAllocator(), mainCamera);
       continue;
     }
     VkSemaphore renderFinishedSemaphore = renderFinishedSemaphores[imageIndex].GetHandle();
@@ -87,7 +87,7 @@ int main(){
         swapchain.GetHandle(),
         imageIndex) != VK_SUCCESS){
       device.WaitIdle();
-      swapchain.RecreateSwapchain(device.GetHandle(), device.GetPhysicalDevice(), surface.GetHandle(), device.GetAllocator());
+      swapchain.RecreateSwapchain(device.GetHandle(), device.GetPhysicalDevice(), surface.GetHandle(), device.GetAllocator(), mainCamera);
     }
 	}	
   device.WaitIdle();

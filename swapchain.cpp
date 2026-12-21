@@ -112,7 +112,7 @@ Swapchain::Swapchain(VkDevice device, VkPhysicalDevice physicalDevice, VkSurface
   else
     std::cout << "Could not create Depth Image View\n";
 }
-void Swapchain::RecreateSwapchain(VkDevice device,VkPhysicalDevice physicalDevice, VkSurfaceKHR surface, VmaAllocator vmaAllocator){
+void Swapchain::RecreateSwapchain(VkDevice device,VkPhysicalDevice physicalDevice, VkSurfaceKHR surface, VmaAllocator vmaAllocator, Camera &mainCamera){
   for(auto& imageView: this->swapchainImageViews){
     vkDestroyImageView(device, imageView, nullptr);
   }
@@ -124,6 +124,8 @@ void Swapchain::RecreateSwapchain(VkDevice device,VkPhysicalDevice physicalDevic
     return;
       // useless x11 resize notification prevention -> optimization
   this->swapchainExtent = surfaceCapabilities.currentExtent;
+  // changing main camera aspect ratio
+  mainCamera.SetAspect((float)swapchainExtent.width / (float) swapchainExtent.height);
   VkSwapchainCreateInfoKHR swapchainCreateInfo = {
     .sType = VK_STRUCTURE_TYPE_SWAPCHAIN_CREATE_INFO_KHR,
     .pNext = nullptr,
@@ -147,7 +149,6 @@ void Swapchain::RecreateSwapchain(VkDevice device,VkPhysicalDevice physicalDevic
 
   vkCreateSwapchainKHR(device, &swapchainCreateInfo, nullptr, &this->swapchain);
   vkDestroySwapchainKHR(device, oldSwapchain, nullptr);
-
   // accounting for differing image counts on x11
   imageCount = 0;
   vkGetSwapchainImagesKHR(device, swapchain, &imageCount, nullptr);
