@@ -1,6 +1,7 @@
 #define GLM_FORCE_DEPTH_ZERO_TO_ONE
 #include "headers/renderer.hpp"
 #include "headers/pushconstants.hpp"
+#include "headers/camera.hpp"
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #define MODEL_SCALE_CONSTANT 0.5f
@@ -44,11 +45,15 @@ void Renderer::BeginRendering(VkCommandBuffer commandBuffer, VkExtent2D swapchai
   }
 }
 void Renderer::DrawMesh(VkCommandBuffer commandBuffer, VkPipeline pipeline, VkPipelineLayout pipelineLayout,
-    VkPipelineBindPoint bindPoint, VkBuffer vertexBuffer,VkBuffer indexBuffer, VkExtent2D swapchainExtent, int vertexCount){
+    VkPipelineBindPoint bindPoint, VkBuffer vertexBuffer,VkBuffer indexBuffer, VkExtent2D swapchainExtent, int vertexCount, Camera mainCamera){
 
   glm::mat4 model = glm::scale(glm::mat4(1.0f), glm::vec3(MODEL_SCALE_CONSTANT));
-  glm::mat4 view = glm::lookAt(glm::vec3(0.0f, 0.85f, 3.2f), glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(0.0f, 1.0f, 0.0f));
-  glm::mat4 projection = glm::perspective(glm::radians(45.0f), (float)swapchainExtent.width/(float)swapchainExtent.height, 0.1f, 100.0f);
+
+  /*glm::mat4 view = glm::lookAt(glm::vec3(0.0f, 0.85f, 3.2f), glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(0.0f, 1.0f, 0.0f));
+  glm::mat4 projection = glm::perspective(glm::radians(45.0f), (float)swapchainExtent.width/(float)swapchainExtent.height, 0.1f, 100.0f);*/
+  glm::mat4 view = mainCamera.GetViewMatrix();
+  glm::mat4 projection = mainCamera.GetProjectionMatrix();
+
   glm::mat4 mvp = projection * view * model;
   VkViewport viewport = {
     .x = 0.0f,

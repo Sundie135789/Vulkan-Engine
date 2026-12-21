@@ -15,7 +15,6 @@
 #include "headers/renderer.hpp"
 #include "headers/model.hpp"
 #include "headers/camera.hpp"
-// implement camera.cpp, aspect (get and set for swapchain recreate), fov, both planes, view and proj matrices, position forward.
 int main(){
   Window window(1600, 900, "Vulkan Renderer");
   Instance instance("Learning-x64",true);
@@ -67,7 +66,8 @@ int main(){
         vertexBuffer.GetHandle(), 
         indexBuffer.GetHandle(),
         swapchain.GetExtent(), 
-        indices.size()
+        indices.size(),
+        mainCamera
         );
 
     Renderer::EndRendering(commandBuffer.GetHandle());
