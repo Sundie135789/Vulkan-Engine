@@ -15,7 +15,9 @@
 #include "headers/renderer.hpp"
 #include "headers/model.hpp"
 #include "headers/camera.hpp"
-// implement texture
+#include "headers/car.hpp"
+
+// realistic movement to car.
 int main(){
   Window window(1600, 900, "Vulkan Renderer");
   Instance instance("Learning-x64",true);
@@ -35,11 +37,13 @@ int main(){
   Buffer vertexBuffer(device.GetAllocator(), vertices, vertices.size() * sizeof(float), VK_BUFFER_USAGE_VERTEX_BUFFER_BIT);
   Buffer indexBuffer(device.GetAllocator(), indices, indices.size() * sizeof(unsigned int) ,VK_BUFFER_USAGE_INDEX_BUFFER_BIT);
   Camera mainCamera({0.0f, 0.85f, 3.2f}, {0.0f, -0.85f, -3.2f}, swapchain.GetExtent());
+  Car car;
   window.ShowWindow();
   double lastTime = window.GetTime(), deltaTime;
   while(!window.ShouldClose()){
     window.PollEvents();
     deltaTime = window.CalculateDeltaTime(lastTime);
+    car.Update(window.GetHandle(), deltaTime);
     inFlightFence.Wait(device.GetHandle());
     uint32_t imageIndex = swapchain.AcquireNextImage(device.GetHandle(), imageAvailableSemaphore.GetHandle());
     if(imageIndex == UINT32_MAX){
@@ -68,7 +72,8 @@ int main(){
         indexBuffer.GetHandle(),
         swapchain.GetExtent(), 
         indices.size(),
-        mainCamera
+        mainCamera,
+        car
         );
 
     Renderer::EndRendering(commandBuffer.GetHandle());

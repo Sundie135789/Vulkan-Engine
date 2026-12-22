@@ -80,9 +80,10 @@ Texture::Texture(const std::string& path, VkDevice device, VmaAllocator allocato
   if(vkCreateSampler(device, &samplerCreateInfo, nullptr, &this->sampler) == VK_SUCCESS){
     std::cout << "Created Texture Sampler\n";
   }
+stbi_image_free(data);
 
-  stbi_image_free(data);
 }
+
 VkImage Texture::GetImage(){
   return this->image;
 }
