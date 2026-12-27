@@ -16,8 +16,8 @@
 #include "headers/model.hpp"
 #include "headers/camera.hpp"
 #include "headers/car.hpp"
-
-// realistic movement for car, try
+// rear tire anchored, about to add steering enum
+// // move car rendering to car.Render function instead of giving that to general renderer
 int main(){
   Window window(1600, 900, "Vulkan Renderer");
   Instance instance("Learning-x64",true);

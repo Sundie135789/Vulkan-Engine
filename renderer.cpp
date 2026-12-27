@@ -47,10 +47,11 @@ void Renderer::BeginRendering(VkCommandBuffer commandBuffer, VkExtent2D swapchai
 }
 void Renderer::DrawMesh(VkCommandBuffer commandBuffer, VkPipeline pipeline, VkPipelineLayout pipelineLayout,
     VkPipelineBindPoint bindPoint, VkBuffer vertexBuffer,VkBuffer indexBuffer, VkExtent2D swapchainExtent, int vertexCount, Camera mainCamera, Car car){
-
-  glm::mat4 model = glm::scale(glm::mat4(1.0f), glm::vec3(MODEL_SCALE_CONSTANT));
+  const glm::vec3 rearWheelOffset = {0.0f, 0.0f, 1.64f};
+  glm::mat4  model = glm::translate(glm::mat4(1.0f), car.GetPosition());
   model = glm::rotate(model, glm::radians(car.GetYaw()), glm::vec3(0.0f, 1.0f, 0.0f));
-  model = glm::translate(model, car.GetPosition());
+  model = glm::scale(model, glm::vec3(MODEL_SCALE_CONSTANT));
+  model = glm::translate(model, -rearWheelOffset);
   glm::mat4 view = mainCamera.GetViewMatrix();
   glm::mat4 projection = mainCamera.GetProjectionMatrix();
 

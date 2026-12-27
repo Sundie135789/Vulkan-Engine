@@ -5,6 +5,8 @@
 #include <vector>
 #include <iostream>
 #include <string>
+#include <cfloat>
+#include <glm/glm.hpp>
 void Model::LoadModel(const std::string& filepath, std::vector<float>& vertices, std::vector<unsigned int>& indices){
   vertices.clear();
   indices.clear();
@@ -41,4 +43,13 @@ void Model::LoadModel(const std::string& filepath, std::vector<float>& vertices,
     }
   baseVertexOffset += mesh->mNumVertices;
 }
+int stride = 9;
+glm::vec3 minB(FLT_MAX), maxB(-FLT_MAX);
+for (size_t i = 0; i < vertices.size(); i += stride) {
+    glm::vec3 pos(vertices[i], vertices[i + 1], vertices[i + 2]);
+    minB = glm::min(minB, pos);
+    maxB = glm::max(maxB, pos);
+}
+glm::vec3 size = maxB - minB;
+std::cout << "Car size: " << size.x << ", " << size.y << ", " << size.z << "\n";
 }
