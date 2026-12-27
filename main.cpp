@@ -16,8 +16,8 @@
 #include "headers/model.hpp"
 #include "headers/camera.hpp"
 #include "headers/car.hpp"
-// rear tire anchored, about to add steering enum
-// // move car rendering to car.Render function instead of giving that to general renderer
+// model / car textures, or plane ground textres. either way,DO TEXTURE
+// general rendering section of Renderer::DrawMesh for that plane.
 int main(){
   Window window(1600, 900, "Vulkan Renderer");
   Instance instance("Learning-x64",true);
@@ -74,7 +74,7 @@ int main(){
         swapchain.GetExtent(), 
         indices.size(),
         mainCamera,
-        car
+        &car
         );
 
     Renderer::EndRendering(commandBuffer.GetHandle());

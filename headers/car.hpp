@@ -11,7 +11,7 @@ class Car{
     float GetYaw();
 
     void Update(GLFWwindow* window, float deltaTime); // experimental
-
+    void Render(); // experimental
   private:
     glm::vec3 position;
     glm::vec3 velocity;

@@ -1,29 +1,24 @@
 #include "headers/car.hpp"
 #include <iostream>
-constexpr float acceleration = 15.0f;
-constexpr float rotationSpeed = 20.0f;
+constexpr float acceleration = 30.0f;
+constexpr float rotationSpeed = 35.0f;
+float friction= 2.5f;
 Car::Car() : position({0.0f, 0.0f, 0.0f}), velocity({0.0f, 0.0f, 0.0f}), forward({0.0f, 0.0f, -1.0f}), yaw(0.0f)
 {}
 
 void Car::Update(GLFWwindow* window, float deltaTime){
-  /*
-  if(glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS)
-    this->velocity += this->forward * acceleration * deltaTime; 
-  if(glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS)
-    this->velocity -= this->forward* acceleration * deltaTime; 
-*/
-  // steering = left
-  // yaw = 0
-  //
+  if(glfwGetKey(window, GLFW_KEY_SPACE) == GLFW_PRESS)
+    friction = 10.0f;
+  else if(glfwGetKey(window, GLFW_KEY_SPACE) == GLFW_RELEASE)
+    friction = 2.5f;
   if(glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS)
     this->steering = Steering::LEFT;
   else if(glfwGetKey(window,GLFW_KEY_D) == GLFW_PRESS)
     this->steering = Steering::RIGHT;
   else 
     this->steering = Steering::FORWARD;
-  //translate
    if(glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS){
-    if(steering != Steering::FORWARD){ // manipulate yaw, update forward vector
+    if(steering != Steering::FORWARD){
       this->yaw += (steering == Steering::RIGHT) ? deltaTime * -rotationSpeed : rotationSpeed * deltaTime;
       float yawRad = glm::radians(this->yaw);
       this->forward.x = -sin(yawRad);
@@ -34,7 +29,7 @@ void Car::Update(GLFWwindow* window, float deltaTime){
     this->velocity += this->forward * acceleration * deltaTime; 
    }
   if(glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS){
-    if(steering != Steering::FORWARD){ // manipulate yaw, update forward vector
+    if(steering != Steering::FORWARD){ 
       this->yaw += (steering == Steering::RIGHT) ? deltaTime * rotationSpeed : -rotationSpeed * deltaTime;
       float yawRad = glm::radians(this->yaw);
       this->forward.x = -sin(yawRad);
@@ -46,9 +41,12 @@ void Car::Update(GLFWwindow* window, float deltaTime){
   }
   // final position changer
   this->position += velocity * deltaTime;
-  this->velocity-= this->velocity* 1.5f * deltaTime;
+  // apply linear friction
+  this->velocity-= this->velocity* friction * deltaTime;
 }
+void Car::Render(){
 
+}
 glm::vec3 Car::GetPosition(){
   return this->position;
 }
