@@ -8,7 +8,7 @@ Car::Car() : position({0.0f, 0.0f, 0.0f}), velocity({0.0f, 0.0f, 0.0f}), forward
 
 void Car::Update(GLFWwindow* window, float deltaTime){
   if(glfwGetKey(window, GLFW_KEY_SPACE) == GLFW_PRESS)
-    friction = 10.0f;
+    friction = 40.0f;
   else if(glfwGetKey(window, GLFW_KEY_SPACE) == GLFW_RELEASE)
     friction = 2.5f;
   if(glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS)
